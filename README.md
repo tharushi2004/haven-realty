@@ -7,12 +7,12 @@ Real estate listings with an admin dashboard. Node.js + Express + PostgreSQL, wi
 Requires Node 18+ and PostgreSQL 13+ (or Docker).
 
 ```bash
-# 1. Database (skip if you already have Postgres)
+# 1. Database 
 docker compose up -d
 
 # 2. Install and configure
 npm install
-cp .env.example .env        # then set JWT_SECRET to a long random string
+cp .env.example .env        
 
 # 3. Create tables and load demo data
 npm run db:setup
@@ -20,14 +20,6 @@ npm run db:setup
 # 4. Run
 npm start                   # http://localhost:3000
 ```
-
-Demo accounts (created by `npm run db:seed`): change or delete these before going live.
-
-| Role  | Email             | Password  |
-|-------|-------------------|-----------|
-| Admin | admin@example.com | Admin123! |
-| Agent | agent@example.com | Agent123! |
-| User  | user@example.com  | User123!  |
 
 ## Roles
 
@@ -76,10 +68,3 @@ src/auth.js          JWT + role middleware
 src/routes/*.js      API routes
 public/              Frontend (index.html, styles.css, app.js)
 ```
-
-## Before you deploy
-
-- Set a strong `JWT_SECRET` and run behind HTTPS.
-- Remove the demo accounts.
-- Listing photos are links (`image_url`). For file uploads, add object storage (S3 etc.) and store the resulting URL.
-- The auth token is kept in localStorage. For a higher-security setup, move it to an httpOnly cookie and add CSRF protection.
